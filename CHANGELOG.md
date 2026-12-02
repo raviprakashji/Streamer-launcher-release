@@ -1,3 +1,27 @@
+## [v4.5] - 2026-12-02
+### Added, Fixed & Enhanced (vs v4.4.1)
+
+- **Standalone Fire TV / Fire OS Setup & Cold-Boot Auto-Launch**:
+  - Removed dependency on **Launcher Manager** and **Accessibility Manager** on Fire TV / Firestick: install `Streamer Launcher`, run the single copy-paste ADB command (`pm grant WRITE_SECURE_SETTINGS`, `set-home-activity 2>/dev/null`, `appops`, and `--ez setup_enable_home true`), and Home Override activates automatically without disabling `com.amazon.tv.launcher` (keeping Fire TV System Settings intact).
+  - Updated `BOOT_COMPLETED` handling (`Updated` & `HomeServiceHelper`) so cold reboots land directly on Streamer Launcher whenever Home Override is enabled; updated `LocalAdbManager`, `RemoteSetupServer`, and on-device ADB setup modals.
+- **Built-in Live TV Guide (`GuideActivity`)**:
+  - Added TiviMate-style EPG grid with live preview, full-screen playback, channel zapping, transparent guide overlay, favorites, full per-channel schedules, and automatic country initialization from saved Weather location (`LiveTvCountryResolver`).
+  - Added a Live TV master switch under **Turn features on/off**.
+- **LAN Remote Control Portal (`LanRemote`)**:
+  - Added a local smartphone web remote (`assets/remote/index.html`, `LanRemoteServer`, `LanRemoteControlDispatcher`) paired via QR code, featuring D-pad navigation, media/volume controls, keyboard text entry, quick app launching, persistent 256-bit session tokens, and DNS-rebinding guards.
+- **Minimalist Wallpapers, Dark Placeholder & Screen-Off Overlay**:
+  - Added auto-rotating on-demand **Minimalist** wallpaper engine (`MinimalistWallpaperEngine`) with `On home visit` / timed rotation and atomic staging persistence.
+  - Added `#000000` + SL TV vector loading/fallback placeholder (`WallpaperPlaceholderPolicy`, `ic_wallpaper_placeholder`) without overwriting saved wallpaper settings.
+  - Added floating **Screen Off** display-sleep overlay (`ScreenOffController`, `ScreenOffOverlay`) with media/volume passthrough.
+- **UI, Navigation & Crash Fixes**:
+  - Added custom **Icon Shapes** (`IconShapeHelper`), continuous **Lock & Move** `DPAD Up/Down` reordering across App Dock / Configure Catalogs / Page 3 `MY CATALOGS`, custom MDBList removal, hardware voice-recognition capability checks, and USB/zip `FileOperationManager` improvements.
+  - Fixed a detached-view `SmoothTvScrollView` `IllegalArgumentException` race triggered when selecting Minimalist wallpaper while background image downloads refreshed the settings list.
+- **43.4% Smaller APK (`5.08 MiB` → `2.88 MiB` vs v4.4.1) & Code Optimizations**:
+  - Replaced `media3-ui` `PlayerView` (and transitive `androidx.media`) in trailer playback with an aspect-fitted `SurfaceView`, replaced `zxing` with built-in pure-Kotlin `Qr`, excluded `okhttp3` `publicsuffixes.gz`, tightened ProGuard rules (`dadb`, `media3-hls`, release `Log.i` stripping), removed 14 unreferenced drawables/layouts, converted branding PNGs/mipmaps/wallpapers to WebP, and optimized bundled screensaver paintings to `720p` WebP.
+  - Consolidated HTTP requests, worker pools, local HTTP socket servers (`LanSocketHttp`), sampled wallpaper decoding (`WallpaperHelper.decodeSampled`), and LocalSend modal setup (`LocalSendModal`).
+
+---
+
 ## [v4.4.1] - 2026-11-28
 ### Added, Fixed & Enhanced (vs v4.4)
 - **Home Button Intercept & D-Pad Navigation Reliability**:

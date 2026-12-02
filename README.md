@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.4.1-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.5-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-5.1%20MB-success?style=flat-square">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-2.9%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
    <img alt="Total Downloads" src="https://img.shields.io/github/downloads/raviprakashji/Streamer-launcher-release/total?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square"></a>
@@ -88,9 +88,12 @@ Home Screen Live Scores & Match Schedule |
 
 ## Key Features
 
-- **Ultra-Light Android TV & Fire TV Launcher**:
+- **Ultra-Light Android TV & Fire TV Launcher (`2.9 MB` APK)**:
   - Integrated date, weather, clock, and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
-  - Cross-platform **Fire TV / Fire OS** compatibility alongside Android TV & Google TV, including native **atvTools LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
+  - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
+  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, live preview, full-screen playback, channel zapping, country auto-detection from Weather, and favorites.
+  - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code for smartphone D-pad, keyboard, media, and app-launch control.
+  - **Minimalist & Video Wallpapers + Screen-Off Mode**: On-demand auto-rotating **Minimalist** wallpapers, dark `#000000` + SL vector loading placeholder, **Screen Off** floating display-sleep overlay, custom **Icon Shapes**, and **Lock & Move** continuous `DPAD Up/Down` reordering.
   - Liquid-glass app dock (`DockPillView`) with adaptive contrast over dark and light wallpapers, supporting up to **8 apps**, custom icon sizing, app icon tinting, and focus ring accent colors.
   - Compatible with **Projectivy, ADW, Nova, and Lawnchair icon packs** (`Apply icon pack` & long-press `Choose from icon pack`), custom icon uploads, and one-click Projectivy Icon Pack APK installation.
   - Rearrange or remove apps from the dock.
@@ -201,7 +204,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 |  - RGB_565 Decoded Bitmaps & Texture Recycling (Zero GC Stalls, Low Heap)     |
 |  - Asynchronous Background Watched Cache Warmup (0 ms Main-Thread Disk I/O)   |
 |  - SurfaceFlinger HardwareBuffer Direct Capture (Android 14 API 30+ Compliant)|
-|  - R8 Full-Mode Minification & Multi-Pass Resource Shrinking (3.8 MB APK)     |
+|  - R8 Full-Mode Minification & WebP/Asset Optimization (2.9 MB APK)           |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -232,7 +235,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 
 ### Option 1: Direct APK Download
 Download the latest pre-compiled release from the [Releases Page](https://github.com/raviprakashji/Streamer-launcher-release/releases/latest) (see [CHANGELOG.md](CHANGELOG.md) for release notes):
-- **Streamer.launcher_v4.4.1.apk** (5.1 MB)
+- **Streamer.launcher_v4.5.apk** (2.9 MB)
 
 ### Option 2: Install via ADB
 ```bash
@@ -240,16 +243,22 @@ Download the latest pre-compiled release from the [Releases Page](https://github
 adb connect <your-tv-ip>:5555
 
 # 2. Install the APK
-adb install -r "Streamer.launcher_v4.4.1.apk"
+adb install -r "Streamer.launcher_v4.5.apk"
 ```
 
-### Grant Secure Settings Permission (Required for Certain System-Level Features)
+### Standalone ADB Home & Permissions Setup
 
-Streamer Launcher uses Android's `WRITE_SECURE_SETTINGS` permission for certain system-level features. Android does not allow an ordinary app to grant this permission to itself, so grant it once from a computer connected to your TV through ADB:
+Streamer Launcher uses `WRITE_SECURE_SETTINGS` (and on Fire TV 7+, ADB shell elevation) to keep your Home override active across updates and reboots without disabling stock launchers or installing third-party manager apps:
 
+**Android TV / Google TV:**
 ```bash
 adb shell pm grant com.streamer.launcher android.permission.WRITE_SECURE_SETTINGS
 adb shell cmd package set-home-activity com.streamer.launcher/.MainActivity
+```
+
+**Fire TV / Firestick (Standalone — No Launcher Manager / Accessibility Manager Required):**
+```bash
+adb shell "pm grant com.streamer.launcher android.permission.WRITE_SECURE_SETTINGS; cmd package set-home-activity com.streamer.launcher/.MainActivity 2>/dev/null; appops set com.streamer.launcher ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null; appops set com.streamer.launcher GET_USAGE_STATS allow; appops set com.streamer.launcher SYSTEM_ALERT_WINDOW allow; appops set com.streamer.launcher MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; pm grant com.streamer.launcher android.permission.READ_EXTERNAL_STORAGE 2>/dev/null; pm grant com.streamer.launcher android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null; am start -n com.streamer.launcher/.MainActivity --ez setup_enable_home true 2>/dev/null"
 ```
 
 **Steps:**
