@@ -1,3 +1,25 @@
+## [v4.5.1] - 2026-12-03
+### Added, Fixed & Enhanced (vs v4.5)
+
+- **Live TV Custom Sources (`LiveTvSourceStore` / `LiveTvSourceParsers` / `LiveTvSettingsDrawer`)**:
+  - Added **Manage Live TV Sources** supporting custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** feeds via URL entry, TV local file picker, or **Phone QR Setup** (`RemoteSetupServer`), plus full backup & restore integration (`BackupRestoreManager`).
+  - Added an interactive in-guide **Live TV Sources** sidebar directly over `GuideActivity` (accessible from the source chip dropdown or Menu overlay) to toggle Live TV, add/switch/reset sources, and reload channels live without leaving playback, closing `GuideActivity` immediately when toggled Off.
+  - Suppressed `PersistentClockOverlay` while Live TV is open without disrupting Page 1 visibility state, and standardized Live TV timestamps to 12-hour `h:mm a` format.
+- **Live TV Memory & Cleanup Optimizations**:
+  - Added streaming HTTP/local download & gzip decompression, line-by-line M3U parsing, `StreamingJsonReader` Xtream parsing, windowed streaming XMLTV EPG parsing, and streaming disk cache writes to avoid multi-MB heap spikes.
+  - Tightened `GuideImg.mem` (4–12 MB cap with `trimMemory` & in-flight request deduplication), capped `ExoPlayer` resolution (`720p` ultra-low / `1080p` low-end via `DeviceUtils`) and buffer limits (`DefaultLoadControl`), and cleared `GuideImg.mem`, `exoPlayer`, handlers, QR/drawer resources, and guide collections in `GuideActivity.onDestroy()`.
+- **Customizable Quick Settings Editor & 29 Built-in Tiles**:
+  - Added a dual-pane **Quick Settings Editor** (`QuickSettingsPanelController`, `QuickSettingsCatalog`, `QuickSettingsStore`) to add, remove, reorder, and reset active Quick Settings tiles across **Streamer Features**, **System & Toggles**, and dynamic **My Shortcuts** tiles (saved in Backup & Restore).
+  - Added built-in tiles for **Live TV**, **Controls**, **App Dock**, **All Apps**, **Music**, **Cricket**, **Search**, **Calendar**, **Wallpaper**, **Mute Audio**, **Screenshot**, **Power Menu**, **Sleep Timer**, **Audio Out**, **VPN** (Option A picker + quick toggle), **Traffic Meter**, **Anim Scale** (persisted & restored across reboots / late OEM resets), and **LADB Mode**, alongside overflow scrollbars, inline pickers, and Audio Out routing fixes.
+- **On-Demand Gallery Paintings & 22.1% Smaller APK (`2.88 MiB` → `2.24 MiB` vs v4.5)**:
+  - Removed bundled `assets/paintings/*.webp` (~746.8 KB) from the APK and added on-demand download & caching into `filesDir/paintings` from `Streamer-launcher-release` (`Gallery`), with automatic **Aurora Flow** fallback when offline or unavailable.
+- **Navigation, Overlays & Focus Fixes**:
+  - Fixed App Grid (`allApps`) focus stealing when navigating `Quick Settings → Streamer Settings → Appearance` over the App Grid by blocking `allApps` descendants under covering overlays, moving Settings DPAD trapping ahead of App Grid key handling, gating `internalDispatchKeyEvent` and `renderAllApps` on top-most overlays (`DockAndMenuHelper`), and restoring exact App Grid card focus on dismissal.
+  - Fixed the home top-bar right icon row (`rightContainer` / `topBarIcons`) remaining `INVISIBLE` after dismissing Settings over the App Grid and returning Home (`restoreTopBarVisibilityAndFocusability()`).
+  - Kept Home key filtering active inside System Settings (`HomeOverride`), expanded Search input focus polish, and refined Cricket tile state.
+
+---
+
 ## [v4.5] - 2026-12-02
 ### Added, Fixed & Enhanced (vs v4.4.1)
 
