@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.5.1-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.6-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-2.2%20MB-success?style=flat-square">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-2.6%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
    <img alt="Total Downloads" src="https://img.shields.io/github/downloads/raviprakashji/Streamer-launcher-release/total?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square"></a>
@@ -88,7 +88,7 @@ Home Screen Live Scores & Match Schedule |
 
 ## Key Features
 
-- **Ultra-Light Android TV & Fire TV Launcher (`2.2 MB` APK)**:
+- **Ultra-Light Android TV & Fire TV Launcher (`2.6 MB` APK)**:
   - Integrated date, weather, clock, and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
   - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, and custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**).
@@ -236,7 +236,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 
 ### Option 1: Direct APK Download
 Download the latest pre-compiled release from the [Releases Page](https://github.com/raviprakashji/Streamer-launcher-release/releases/latest) (see [CHANGELOG.md](CHANGELOG.md) for release notes):
-- **Streamer.launcher_v4.5.1.apk** (2.2 MB)
+- **Streamer.launcher_v4.6.apk** (2.6 MB)
 
 ### Option 2: Install via ADB
 ```bash
@@ -244,7 +244,7 @@ Download the latest pre-compiled release from the [Releases Page](https://github
 adb connect <your-tv-ip>:5555
 
 # 2. Install the APK
-adb install -r "Streamer.launcher_v4.5.1.apk"
+adb install -r "Streamer.launcher_v4.6.apk"
 ```
 
 ### Standalone ADB Home & Permissions Setup

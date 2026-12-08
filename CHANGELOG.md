@@ -1,3 +1,25 @@
+## [v4.6] - 2026-12-08
+### Added, Fixed & Enhanced (vs v4.5.1)
+
+- **SIMKL Sync Coordinator & Watched Tracking**:
+  - Added `SimklSyncCoordinator` two-phase `/sync/activities` + `?date_from=` delta sync storing a unified library snapshot and projecting consistent watched, rating, calendar, and watchlist views across the launcher.
+  - Persisted coordinator-projected watched cache (`simkl_watched_cache`) with cold-boot snapshot fallback so **For You**, **Watched: Shown/Hidden** filtering, watched badges across MDBList/Genres/Decades/Search, and TMDB wallpapers stay accurate across restarts.
+  - Guarded SIMKL auth dialog dismissal and settings refresh when overlay is closed or dreaming (`STREAMER-LAUNCHER-2`), and staggered post-auth sync.
+- **Discover Catalogs Performance & Collapsible Rail Sections**:
+  - Added collapsible left-rail sections (`MY CATALOGS`, `GENRES`, `DECADES`) with non-clipped header focus and sequential DPAD navigation across headers and items.
+  - Eliminated multi-second `My Catalogs` scrolling freezes by skipping main-thread `DiffUtil` on category switches/large lists, caching IST date formatting, offloading `SIMKL_WATCHLIST` + release filtering to background threads, guarding redundant `setExploreStage()` layout/animation passes, and debouncing category selection.
+  - Guarded null RecyclerViews (`STREAMER-LAUNCHER-3`) and improved Page 2 home return cross-fade.
+- **Mobile LAN Remote Portal & Phone QR Setup**:
+  - Upgraded the LAN Remote web portal (`assets/remote/index.html`, `LanRemoteServer`) with iOS-glass navigation, mirrored **Streamer Settings** with silent live apply and wallpaper upload, phone-native **SIMKL** login, **Cricket**, **MDBList**, and **IPTV** forms, launcher icon/manifest serving, Power Menu toggle, and Keyboard button beside D-pad above Home.
+  - Fixed backspace in inputs, TV dialog keyboard input (`openSheet`), button widths, wallpaper upload tokens, and cricket key validation.
+- **Home Screen, Quick Settings & Controls**:
+  - Added zero-overhead **Focused App Preview** above Continue Watching / Dock, **RAM cleanup** Quick Settings tile/shortcut, **Native System Popups** (with Send test popup), and **Live TV** in Activity Explorer.
+  - Updated Quick Settings Power focus on Up/Down, Power Menu header polish, 2/3-column Edit Mode toggle, and `DPAD_RIGHT` wrap from Quick Settings to top-left widgets.
+  - Hid **Persistent Clock** on Page 1 when the Page 1 Clock (`clock_enabled`) is On (showing it on Page 1 only when Clock is Off).
+  - Restructured Settings side panel into 4 sections with subheaders, solid divider lines, and non-overlapping Clock/Traffic corner position selection; fixed Back navigation in Streamer Controls and Screen Off / LocalSend wake optimizations.
+
+---
+
 ## [v4.5.1] - 2026-12-03
 ### Added, Fixed & Enhanced (vs v4.5)
 
