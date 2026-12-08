@@ -1,8 +1,13 @@
 ## [v4.6] - 2026-12-08
 ### Added, Fixed & Enhanced (vs v4.5.1)
 
-- **SIMKL Sync Coordinator & Watched Tracking**:
-  - Added `SimklSyncCoordinator` two-phase `/sync/activities` + `?date_from=` delta sync storing a unified library snapshot and projecting consistent watched, rating, calendar, and watchlist views across the launcher.
+- **Live TV DRM, Background Playback & Auto-Refresh (`LiveTvDrmHelper`, `LiveTvPlaybackManager`, `LiveTvPlaybackService`, `LiveTvSourceRefreshManager`)**:
+  - Added full **Widevine**, **ClearKey**, and **PlayReady** DRM playback support with DASH/HLS manifest handling, `#KODIPROP` / license URL & key parsing, custom headers, and cookie jar support.
+  - Added background Live TV playback service (`LiveTvPlaybackService`) with Home Screen Live TV playback pill integration and automatic background source/EPG refresh (`LiveTvSourceRefreshManager`).
+- **Native System Alert Popups (`SystemAlertOverlayManager`)**:
+  - Added floating top-right system alert pills (USB, Bluetooth, Wi-Fi/connectivity, notifications) across all screens when stock TV launcher system popups are unavailable, plus **Native system popups** settings and **Send test popup**.
+- **SIMKL Sync Coordinator & Watched Tracking (`SimklSyncCoordinator`)**:
+  - Added two-phase `/sync/activities` + `?date_from=` delta sync storing a unified library snapshot and projecting consistent watched, rating, calendar, and watchlist views across the launcher.
   - Persisted coordinator-projected watched cache (`simkl_watched_cache`) with cold-boot snapshot fallback so **For You**, **Watched: Shown/Hidden** filtering, watched badges across MDBList/Genres/Decades/Search, and TMDB wallpapers stay accurate across restarts.
   - Guarded SIMKL auth dialog dismissal and settings refresh when overlay is closed or dreaming (`STREAMER-LAUNCHER-2`), and staggered post-auth sync.
 - **Discover Catalogs Performance & Collapsible Rail Sections**:
@@ -12,10 +17,11 @@
 - **Mobile LAN Remote Portal & Phone QR Setup**:
   - Upgraded the LAN Remote web portal (`assets/remote/index.html`, `LanRemoteServer`) with iOS-glass navigation, mirrored **Streamer Settings** with silent live apply and wallpaper upload, phone-native **SIMKL** login, **Cricket**, **MDBList**, and **IPTV** forms, launcher icon/manifest serving, Power Menu toggle, and Keyboard button beside D-pad above Home.
   - Fixed backspace in inputs, TV dialog keyboard input (`openSheet`), button widths, wallpaper upload tokens, and cricket key validation.
-- **Home Screen, Quick Settings & Controls**:
-  - Added zero-overhead **Focused App Preview** above Continue Watching / Dock, **RAM cleanup** Quick Settings tile/shortcut, **Native System Popups** (with Send test popup), and **Live TV** in Activity Explorer.
-  - Updated Quick Settings Power focus on Up/Down, Power Menu header polish, 2/3-column Edit Mode toggle, and `DPAD_RIGHT` wrap from Quick Settings to top-left widgets.
-  - Hid **Persistent Clock** on Page 1 when the Page 1 Clock (`clock_enabled`) is On (showing it on Page 1 only when Clock is Off).
+- **Home Screen, Quick Settings, Sentry & Device Hardening**:
+  - Added zero-overhead **Focused App Preview** above Continue Watching / Dock (`AppThumbnailCache`), **RAM cleanup** Quick Settings tile/shortcut, and **Live TV** in Activity Explorer.
+  - Integrated **Sentry** crash reporting (`CrashReportingManager`) and Quick Settings **Bug Report** helper (`BugReportHelper`).
+  - Added `DreamStateTracker` standby/screensaver awareness, **File Manager** image slideshow support, `MusicPlaybackManager` audio-focus & standby fixes, `BluetoothDeviceManager` / `BluetoothOverlay` hardening, `WallpaperFolderHelper` cycling improvements, and `HdmiInputsOverlay` updates.
+  - Updated Quick Settings Power focus on Up/Down, Power Menu header polish, 2/3-column Edit Mode toggle, and `DPAD_RIGHT` wrap from Quick Settings to top-left widgets; hid **Persistent Clock** on Page 1 when the Page 1 Clock (`clock_enabled`) is On.
   - Restructured Settings side panel into 4 sections with subheaders, solid divider lines, and non-overlapping Clock/Traffic corner position selection; fixed Back navigation in Streamer Controls and Screen Off / LocalSend wake optimizations.
 
 ---
