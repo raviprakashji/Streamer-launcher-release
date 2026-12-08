@@ -20,8 +20,6 @@
 
 ## Product Showcase
 
-> **Screenshot placeholders:** The image paths below are reserved for your updated screenshots. Upload the corresponding images to `docs/screenshots/` when ready. Each feature can have multiple screenshots; add or remove gallery cells as needed.
-
 ### 🏠 Home Screen & Launcher
 
 | Main Home Screen | Clutter-Free Home Screen | Continue watching & Catalogs |
