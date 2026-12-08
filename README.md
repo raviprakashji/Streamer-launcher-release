@@ -91,9 +91,10 @@ Home Screen Live Scores & Match Schedule |
 - **Ultra-Light Android TV & Fire TV Launcher (`2.6 MB` APK)**:
   - Integrated date, weather, clock, and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
-  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, and custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**).
-  - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** to add, remove, reorder, and reset active tiles across **29 built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **Screenshot**, **Mute Audio**, **Power Menu**, and launcher features) plus **My Shortcuts** tiles.
-  - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code for smartphone D-pad, keyboard, media, and app-launch control.
+  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, and automatic background source/EPG refresh.
+  - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** (2/3-column layout toggle) to add, remove, reorder, and reset active tiles across **built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **RAM Cleanup**, **Screenshot**, **Mute Audio**, **Power Menu**, and launcher features) plus **My Shortcuts** tiles.
+  - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code with iOS-glass navigation, smartphone D-pad, Keyboard & Power Menu buttons, media/app-launch control, mirrored **Streamer Settings** with live apply & wallpaper upload, and phone-native **SIMKL**, **Cricket**, **MDBList**, and **IPTV** setup forms.
+  - **Focused App Preview & Native System Popups**: Zero-overhead **Focused App Preview** above Continue Watching / Dock, plus floating top-right **Native System Alert Popups** (USB, Bluetooth, connectivity) across all screens.
   - **Minimalist & Video Wallpapers + Screen-Off Mode**: On-demand auto-rotating **Minimalist** wallpapers, dark `#000000` + SL vector loading placeholder, **Screen Off** floating display-sleep overlay, custom **Icon Shapes**, and **Lock & Move** continuous `DPAD Up/Down` reordering.
   - Liquid-glass app dock (`DockPillView`) with adaptive contrast over dark and light wallpapers, supporting up to **8 apps**, custom icon sizing, app icon tinting, and focus ring accent colors.
   - Compatible with **Projectivy, ADW, Nova, and Lawnchair icon packs** (`Apply icon pack` & long-press `Choose from icon pack`), custom icon uploads, and one-click Projectivy Icon Pack APK installation.
@@ -101,7 +102,7 @@ Home Screen Live Scores & Match Schedule |
   - Clutter-free home screen option, including controls to hide the cricket score pill.
   - Configurable home screen dimming during a selected time interval.
 - **Built-in File Manager & LocalSend v2**:
-  - TV-friendly file manager designed for remote D-pad navigation with pure-Kotlin **exFAT / FAT32** USB Mass Storage OTG support and in-app image previews.
+  - TV-friendly file manager designed for remote D-pad navigation with pure-Kotlin **exFAT / FAT32** USB Mass Storage OTG support, in-app image previews, and **image slideshow** playback.
   - LocalSend v2 built in with dual HTTP/HTTPS server support, Ethernet/multicast peer discovery, and MediaStore fallback for local wireless transfers.
   - Open LocalSend directly from the File Manager to send and receive files between devices.
 - **Streamer Controls & Couch Curfew Parental Controls**:
@@ -117,7 +118,7 @@ Home Screen Live Scores & Match Schedule |
     - **Category Filters**: Filter chips for **All**, **Movies**, and **Shows** with smart media format routing.
     - **Catalog Taxonomy & Live Counter**: Inline genre indicator and dynamic title count badge.
     - **Player Selection Pill**: Direct preferred player switcher (Nuvio variants, Stremio, CloudStream, or None with graceful handling).
-  - Three-tier sliding taxonomy explorer: Browse genres (Action, Adventure, Comedy, Crime, Sci-Fi, etc.), subgenres / decades, and rich 5-column poster grids with 0% overlap.
+  - Three-tier sliding taxonomy explorer with **collapsible sections** (`MY CATALOGS`, `GENRES`, `DECADES`): Browse genres (Action, Adventure, Comedy, Crime, Sci-Fi, etc.), subgenres / decades, and rich 5-column poster grids with 0% overlap.
   - Live synopsis box, **Director | Cast** filmography popups, and backdrop previews updating dynamically as posters gain focus.
   - 24-hour disk cache and 800ms query LRU cache, completely eliminating cold-start blank screens and navigation lag.
   - Master feature switch under `Streamer settings → Turn features on/off → Discover catalogs Page 2`.
@@ -205,7 +206,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 |  - RGB_565 Decoded Bitmaps & Texture Recycling (Zero GC Stalls, Low Heap)     |
 |  - Asynchronous Background Watched Cache Warmup (0 ms Main-Thread Disk I/O)   |
 |  - SurfaceFlinger HardwareBuffer Direct Capture (Android 14 API 30+ Compliant)|
-|  - R8 Full-Mode Minification & WebP/Asset Optimization (2.2 MB APK)           |
+|  - R8 Full-Mode Minification & WebP/Asset Optimization (2.6 MB APK)           |
 +-------------------------------------------------------------------------------+
 ```
 
