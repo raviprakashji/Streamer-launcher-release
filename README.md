@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.6-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.7-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-2.6%20MB-success?style=flat-square">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-2.8%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
    <img alt="Total Downloads" src="https://img.shields.io/github/downloads/raviprakashji/Streamer-launcher-release/total?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square"></a>
@@ -86,10 +86,13 @@ Home Screen Live Scores & Match Schedule |
 
 ## Key Features
 
-- **Ultra-Light Android TV & Fire TV Launcher (`2.6 MB` APK)**:
+- **Ultra-Light Android TV & Fire TV Launcher (`2.8 MB` APK)**:
   - Integrated date, weather, clock, and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
-  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, and automatic background source/EPG refresh.
+  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, **Multi-View**, channel search, channel/group hide & unhide, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, and automatic background source/EPG refresh.
+  - **Apple TV Aerials Screensaver**: Stream `114` curated 4K/1080p **Aerials** across **Space**, **Cities**, **Underwater**, **Landscapes**, and **Mix** with live `DPAD_UP` scene switching, **Slow-motion aerials** (`0.75x`), and automatic **Aurora Flow + Clock** fallback when offline.
+  - **Streamer Music Hub**: Regionalized YouTube Music Home/Discover/Explore shelves, radio & playlists, synced lyrics with multi-source matching, and optional **Transliteration to English (except Devanagari)** for non-Hindi, non-Latin scripts.
+  - **All Apps Grid Feature Tiles & Scrollable Folders**: Add **Streamer Controls**, **Streamer Music**, **Streamer Files**, and **Streamer Live** directly to the All Apps grid with custom compact WebP icons, plus scrollable 17+ item folder popups with D-Pad row wrapping.
   - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** (2/3-column layout toggle) to add, remove, reorder, and reset active tiles across **built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **RAM Cleanup**, **Screenshot**, **Mute Audio**, **Power Menu**, and launcher features) plus **My Shortcuts** tiles.
   - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code with iOS-glass navigation, smartphone D-pad, Keyboard & Power Menu buttons, media/app-launch control, mirrored **Streamer Settings** with live apply & wallpaper upload, and phone-native **SIMKL**, **Cricket**, **MDBList**, and **IPTV** setup forms.
   - **Focused App Preview & Native System Popups**: Zero-overhead **Focused App Preview** above Continue Watching / Dock, plus floating top-right **Native System Alert Popups** (USB, Bluetooth, connectivity) across all screens.
