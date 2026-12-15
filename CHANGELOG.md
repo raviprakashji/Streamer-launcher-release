@@ -1,3 +1,42 @@
+## [v4.7.1] - 2026-12-15
+### Added, Fixed & Enhanced (vs v4.7)
+- **Architectural Analog Clock Widget**:
+  - Added `ArchitecturalAnalogClockView` with minimalist geometric dial, sweeping second hand, and adaptive dark/light wallpaper contrast, plus a **Digital / Analog** clock style toggle in *Appearance* (and Backup & Restore support).
+  - Enlarged clock dial (`104dp × 104dp`), thickened hands with contrast shadows, center-aligned weather beneath the clock, and kept the second hand sweeping live while previewing in Settings.
+- **All Apps Overlay & Feature Tile Persistence**:
+  - Fixed `AllAppsOverlay` launch delay when opening third-party apps over Live TV/active apps and fixed Streamer built-in shortcuts (`Streamer Music`, `Streamer Files`, `Streamer Controls`, `Streamer Live`) opening behind a stuck overlay.
+  - Fixed custom grid order and home screen dock pins for newly toggled Streamer shortcuts not persisting across TV restarts or force stops.
+- **Streamer Music Hub**:
+  - Deduplicated identical `ALBUMS & SINGLES` and `NEW ALBUMS & SINGLES` home shelves.
+  - Automatically start Radio after an album's last track finishes.
+  - Fixed recycled shelf cards (`ShelfItemCardAdapter`, `TrackCardAdapter`, `CuratedMixCardAdapter`, `RegionalMixCardAdapter`, `MoodCardAdapter`) opening a previously opened playlist instead of the currently focused item by binding click listeners in `onBindViewHolder`.
+- **Persistent Clock & Traffic Meter on Screensavers**:
+  - Kept **Persistent Clock** and **Traffic Meter** visible across all screensavers (including **Aerials**, **Gallery**, **TMDB**, **Aurora**, and **Dream**).
+
+---
+
+## [v4.7] - 2026-12-15
+### Added, Fixed & Enhanced (vs v4.6)
+- **Aerials Screensaver**:
+  - Added Apple TV **Aerials** screensaver (`114` clips across **Space** [default], **Cities**, **Underwater**, **Landscapes**, and **Mix**) powered by `ExoPlayer` + `OkHttpDataSource` with bundled Apple Root CAs.
+  - Added `DPAD_UP` floating 5-scene picker bar while Aerials is active (`DPAD_LEFT`/`DPAD_RIGHT` to skip clips when closed or switch scenes when open), **Slow-motion aerials** (`0.75x`), `4K HEVC -> 1080p HEVC -> H.264` decoder fallback, freeze watchdog, and automatic **Aurora Flow + Clock** fallback when offline.
+  - Fixed parent **Screensaver** menu summary showing `Gallery` instead of `Aerials · <scene>`, fixed **Screensaver timing** to launch Android TV's `DaydreamActivity`, and wired Aerials preferences into Backup & Restore.
+- **Streamer Music Hub & Synced Lyrics**:
+  - Added regionalized YT Music discovery/explore/home shelves (`BitChordYtMusicClient` / `BitChordYtMusicParser`), playlist/radio playback, persistent clock visibility in Music UI, uninterrupted playback when re-selecting the active track, and row focus restoration on playlist return.
+  - Overhauled `SyncedLyricsEngine` with multi-candidate scoring, hid unsynced Plain Lyrics and unavailable sync controls, and added **"Transliteration to english (except devnagari)"** (default ON) using `dt=rm` romanization + offline fallback for non-Hindi, non-Latin scripts (Urdu, Hebrew, Punjabi, Japanese, Thai, Telugu, Persian, Chinese, etc.) while keeping Hindi (Devanagari) and English untouched.
+  - Fixed Explore/Genres infinite `DPAD_DOWN` loop, DPAD-hold focus flicker, left-edge padding clipping, Radio button focus jump, and Now Playing pill focus state.
+- **Live TV Multi-View, Search & Channel Management**:
+  - Added **Multi-View** (`LiveTvMultiviewOverlay`), channel search (`LiveTvSearchOverlay`), channel/group hide & unhide (`LiveTvVisibilityStore`), player HUD (`LiveTvPlayerHudOverlay`), frame-rate matching (`LiveTvFrameRateController`), channel shortcuts, and automatic stream reconnect hardening.
+- **All Apps Grid Shortcuts & Scrollable Folders**:
+  - Added **Add to app grid** submenu under *Turn features on/off* for **Streamer Controls**, **Streamer Music**, **Streamer Files**, and **Streamer Live** with compact WebP banners (`480×270`) and square icons (`192×192`), header branding inside each feature, and direct launch without jumping through Home Page 1.
+  - Made folder popups with 17+ items scroll smoothly on D-Pad focus movement in both All Apps and App Dock, added top/bottom row D-Pad wrap-around, and clipped scrolling content cleanly below the folder title header.
+- **Performance, Weather & Stability**:
+  - Paused `AuroraLiveView` while Streamer Settings is open and eliminated `requestLayout()` on D-Pad focus moves in `settingsRow()`, cutting measured TV frame time (`24ms → 8ms` median) and jank (`59.82% → 18.24%`).
+  - Fixed Weather details condition text clipping (e.g., `Overcast`) and stale fallback numbers flashing while loading a selected city.
+  - Fixed cold-boot launcher freeze / Google Home redirect and enabled Sentry **Crash & Errors** toggle by default on update.
+
+---
+
 ## [v4.6] - 2026-12-08
 ### Added, Fixed & Enhanced (vs v4.5.1)
 
