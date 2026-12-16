@@ -1,3 +1,23 @@
+## [v4.7.2] - 2026-12-16
+### Added, Fixed & Enhanced (vs v4.7.1)
+- **Streamer Music Video Mode & Fullscreen Playback**:
+  - Added **Audio / Video** mode toggle in Streamer Music with a 2-pane Video + Lyrics layout, auto-hiding overlaid video controls (5-second inactivity timeout), highest-quality video+audio extraction with guaranteed audio track, original aspect ratio playback, and smooth track transitions.
+  - Added **Fullscreen Video** playback with 5-second auto-hiding HUD, `OK` play/pause, `DPAD_LEFT`/`DPAD_RIGHT` 10-second scrubbing (tap or hold), `DPAD_UP`/`DPAD_DOWN` song info with clickable Artist navigation, automatic fallback to Audio mode on audio-only tracks (resuming fullscreen on the next video track), and screensaver suppression during active Music Video playback.
+  - Fixed YouTube Music `RDAMVM` radio queue continuation, auto-populated Up Next radio for single-song search/playlist plays, added **Shuffle** SVG icons for playlists & Up Next, added **♥ Favorites** tab & playlist favorite button, replaced emoji controls with crisp SVG icons, and fixed `DPAD_UP` / focus-trap / playlist browse parsing (`VL...`, `OLAK5uy_...`, `RDCLAK5uy_...`).
+  - Audited and optimized Music playback & UI: cancellable async HTTP extraction, lazy lyrics transliteration, distinct HubRow view types, non-blocking thumbnail sizing, and subtle alpha cross-fades.
+- **Universal Now Playing Pill & Dismiss Control**:
+  - Added a compact **`×` Stop & Dismiss** button to the Home Screen Now Playing pill to immediately stop Live TV, Streamer Music, or external/casted playback and dismiss the pill cleanly.
+  - Fixed clicking the external Now Playing pill (e.g. Spotify) to launch the source app.
+- **Analog Clock, Standby Wake-Up & Home Stability**:
+  - Fixed the Analog Clock second hand stopping after returning from another app or standby (`onResume` + `ON_START` lifecycle), and added a **Show second hand** toggle in *Appearance*.
+  - Fixed temporary D-Pad/UI freeze after waking from standby on low-RAM TVs by protecting `windowFocusWatchdogRunnable` after `ACTION_SCREEN_ON`, coalescing duplicate `SCREEN_ON`/`onResume` wallpaper resumes, and deferring non-urgent background refreshes (`reconcile`, Watch Next, discovery catalogs, cricket/Bing refresh) until D-Pad input settles.
+  - Fixed persistent clock flashing and frozen D-Pad navigation (`onStop` un-hide + `ViewRootImpl` focus-desync self-heal) and Quick Settings overlay routing over Streamer Music / Controls.
+- **Live TV & Memory Hardening**:
+  - Preserved D-Pad focus on the next channel below when hiding a channel in Live TV, and added automatic force-refresh + replay on expired stream tokens (`HTTP 401/403`).
+  - Bounded M3U/text playlist parsing (`15,000` channel cap + bounded stream reader + language string interning) to prevent `OutOfMemoryError` and GC-induced ANRs on 2 GB RAM devices.
+
+---
+
 ## [v4.7.1] - 2026-12-15
 ### Added, Fixed & Enhanced (vs v4.7)
 - **Architectural Analog Clock Widget**:

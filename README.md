@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.7.1-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.7.2-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
   <img alt="APK size" src="https://img.shields.io/badge/APK-2.8%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
@@ -88,11 +88,11 @@ Home Screen Live Scores & Match Schedule |
 
 - **Ultra-Light Android TV & Fire TV Launcher (`2.8 MB` APK)**:
   - Integrated date, center-aligned weather, **Digital / Architectural Analog Clock** toggle (minimalist geometric dial with live sweeping second hand and adaptive light/dark wallpaper contrast), and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
-  - **Universal Now Playing Pill**: Displays and controls **Streamer Music**, **Live TV**, background-playing Android TV apps (Spotify, YouTube Music, VLC, Plex, etc.), and **casted playback** (Google Cast / Spotify Connect) via `MediaWatchService`, with album art or app-icon fallback, Play/Pause, Next/Stop, and click-to-open.
+  - **Universal Now Playing Pill**: Displays and controls **Streamer Music**, **Live TV**, background-playing Android TV apps (Spotify, YouTube Music, VLC, Plex, etc.), and **casted playback** (Google Cast / Spotify Connect) via `MediaWatchService`, with album art or app-icon fallback, Play/Pause, Next, `×` Stop & Dismiss, and click-to-open.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
   - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, **Multi-View**, channel search, channel/group hide & unhide, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, automatic background source/EPG refresh, and automatic force-refresh + replay on expired stream tokens (`HTTP 401/403`).
   - **Apple TV Aerials Screensaver**: Stream `114` curated 4K/1080p **Aerials** across **Space**, **Cities**, **Underwater**, **Landscapes**, and **Mix** with live `DPAD_UP` scene switching, **Slow-motion aerials** (`0.75x`), persistent **Clock & Traffic Meter** overlay support across all screensavers, and automatic **Aurora Flow + Clock** fallback when offline.
-  - **Streamer Music Hub**: Regionalized YouTube Music Home/Discover/Explore shelves, radio & playlists with automatic **Radio continuation** after an album finishes, synced lyrics with multi-source matching, and optional **Transliteration to English (except Devanagari)** for non-Hindi, non-Latin scripts.
+  - **Streamer Music Hub**: Regionalized YouTube Music Home/Discover/Explore shelves, **Audio / Video** playback mode with 2-pane Video + Lyrics and **Fullscreen Video** (10s DPAD scrubbing, auto-hiding HUD, clickable Artist navigation), **♥ Favorites** tab for liked songs/artists/playlists, radio & playlists with automatic **Radio continuation** after an album finishes, synced lyrics with multi-source matching, and optional **Transliteration to English (except Devanagari)** for non-Hindi, non-Latin scripts.
   - **All Apps Grid Feature Tiles & Snake Infinite Folders**: Add **Streamer Controls**, **Streamer Music**, **Streamer Files**, and **Streamer Live** directly to the All Apps grid with custom compact WebP icons and persistent custom order/dock pins across restarts, plus scrollable 17+ item folder popups in both App Dock and All Apps with **snake infinite D-Pad navigation** (`Left`/`Right` across rows and `0 ↔ last`, plus `Up`/`Down` row wrapping).
   - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** (2/3-column layout toggle) to add, remove, reorder, and reset active tiles across **built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **RAM Cleanup**, **Screenshot**, **Mute Audio**, **Power Menu**, and launcher features) plus **My Shortcuts** tiles.
   - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code with iOS-glass navigation, smartphone D-pad, Keyboard & Power Menu buttons, media/app-launch control, mirrored **Streamer Settings** with live apply & wallpaper upload, and phone-native **SIMKL**, **Cricket**, **MDBList**, and **IPTV** setup forms.
@@ -239,7 +239,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 
 ### Option 1: Direct APK Download
 Download the latest pre-compiled release from the [Releases Page](https://github.com/raviprakashji/Streamer-launcher-release/releases/latest) (see [CHANGELOG.md](CHANGELOG.md) for release notes):
-- **Streamer.launcher_v4.7.1.apk** (2.8 MB)
+- **Streamer.launcher_v4.7.2.apk** (2.8 MB)
 
 ### Option 2: Install via ADB
 ```bash
@@ -247,7 +247,7 @@ Download the latest pre-compiled release from the [Releases Page](https://github
 adb connect <your-tv-ip>:5555
 
 # 2. Install the APK
-adb install -r "Streamer.launcher_v4.7.1.apk"
+adb install -r "Streamer.launcher_v4.7.2.apk"
 ```
 
 ### Standalone ADB Home & Permissions Setup
