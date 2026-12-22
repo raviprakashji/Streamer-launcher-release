@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.7.2-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.8-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-2.8%20MB-success?style=flat-square">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-3.1%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
    <img alt="Total Downloads" src="https://img.shields.io/github/downloads/raviprakashji/Streamer-launcher-release/total?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square"></a>
@@ -86,7 +86,7 @@ Home Screen Live Scores & Match Schedule |
 
 ## Key Features
 
-- **Ultra-Light Android TV & Fire TV Launcher (`2.8 MB` APK)**:
+- **Ultra-Light Android TV & Fire TV Launcher (`3.1 MB` APK)**:
   - Integrated date, center-aligned weather, **Digital / Architectural Analog Clock** toggle (minimalist geometric dial with live sweeping second hand and adaptive light/dark wallpaper contrast), and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
   - **Universal Now Playing Pill**: Displays and controls **Streamer Music**, **Live TV**, background-playing Android TV apps (Spotify, YouTube Music, VLC, Plex, etc.), and **casted playback** (Google Cast / Spotify Connect) via `MediaWatchService`, with album art or app-icon fallback, Play/Pause, Next, `×` Stop & Dismiss, and click-to-open.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
@@ -208,7 +208,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 |  - RGB_565 Decoded Bitmaps & Texture Recycling (Zero GC Stalls, Low Heap)     |
 |  - Asynchronous Background Watched Cache Warmup (0 ms Main-Thread Disk I/O)   |
 |  - SurfaceFlinger HardwareBuffer Direct Capture (Android 14 API 30+ Compliant)|
-|  - R8 Full-Mode Minification & WebP/Asset Optimization (2.8 MB APK)           |
+|  - R8 Full-Mode Minification & WebP/Asset Optimization (3.1 MB APK)           |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -239,7 +239,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 
 ### Option 1: Direct APK Download
 Download the latest pre-compiled release from the [Releases Page](https://github.com/raviprakashji/Streamer-launcher-release/releases/latest) (see [CHANGELOG.md](CHANGELOG.md) for release notes):
-- **Streamer.launcher_v4.7.2.apk** (2.8 MB)
+- **Streamer.launcher_v4.8.apk** (3.1 MB)
 
 ### Option 2: Install via ADB
 ```bash
@@ -247,7 +247,7 @@ Download the latest pre-compiled release from the [Releases Page](https://github
 adb connect <your-tv-ip>:5555
 
 # 2. Install the APK
-adb install -r "Streamer.launcher_v4.7.2.apk"
+adb install -r "Streamer.launcher_v4.8.apk"
 ```
 
 ### Standalone ADB Home & Permissions Setup

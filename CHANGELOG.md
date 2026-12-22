@@ -1,3 +1,47 @@
+## [v4.8] - 2026-12-22
+### Added, Fixed & Enhanced (vs v4.7.2)
+- **Sports Hub & Match Scores**:
+  - Added native TV **Sports Hub** with ESPN feeds, Cricket filter parity, ±14-day progressive schedule/results window, newest-first results, compact scorecard columns with dismissal types, match dates, full scorecard view on results, scroll clamping, wider Results cards with bottom summary, and local 12-hour selected-city timezone formatting (including Home score pill & dropdown subtext).
+  - Added **Streamer Sports** matching app icon/banner, A–Z sorted **Add to App Grid** menu entry, **Button Mapper → Streamer features → Streamer Sports**, **Watch app picker** (3rd-party apps + Streamer Live), Home pill pinning & long-press sync, ESPN disk caching to eliminate 14-day open flicker, SVG icons replacing emojis, shader/row/PM/scorecard `LruCache` optimizations, and dt-based smooth scrolling.
+  - Improved Sports Hub open flash, D-Pad focus chip contrast, and strict **Match scores** toggle wiring (removes pill immediately and skips cache loading when OFF).
+- **Custom Manual Watch Reminders & Live TV Reminders**:
+  - Added **Custom Manual Watch Reminders** accessible from **Quick Settings → Reminders**, **Button Mapper → Watch Reminders**, and **LAN Remote → Controls** (supporting one-shot date + time or repeating weekdays, optional movie/show title, and AlarmManager scheduling).
+  - Redesigned the TV dialog into a compact 720p 2-column layout with a drum-style `▲ / ▼` time picker, **Custom**, **Streamer Live**, **Streamer Music**, 3rd-party apps, and an allow-list of pre-installed streaming apps (YouTube, YouTube Music, Netflix, Prime Video, Disney+/Hotstar, SonyLIV, Zee5, JioCinema, Spotify, Plex, Apple TV, VLC, Kodi, Max, Hulu, Paramount+, Peacock, Tubi, Twitch, Crunchyroll).
+  - Added **15s auto-dismiss** and **stay until dismissed** reminder options (remembering the last picked choice) to both Live TV channel reminders and custom watch reminders.
+- **App Dock, Focus Effects & Clock**:
+  - Updated **Frosted Glass** dock pill to a clean uniform translucent frost with hairline rim and brighter focus outline, and added focus **sheen** across all dock themes.
+  - Added **`Crisp white (Focus)`** under **Dock & icon theme → Tile border** with a zero-allocation **animated orbiting white `SweepGradient` border** + soft outer halo across all dock themes (never dimmed by border opacity, stops immediately on unfocus/detach).
+  - Added optional **`Radial blur`** toggle (default **OFF**) under **Dock & App Grid → ICONS** (directly below *Focused app preview*) with vivid chromatic dominant-color extraction (e.g. YouTube → red), tighter radius, and fixed clipped bottom edge.
+  - Added configurable **Clock** date formats, stacked layout, and smart hiding.
+- **Live TV, Glance & Multi-View**:
+  - Added **Live TV Channel Glance** overlay (reuses active background ExoPlayer, always enables muted live video preview when Channel Glance is ON — removed redundant toggle), Live TV header icon, and preview/HUD fixes.
+  - Added automatic multiview pane switch to backup source on stream error.
+  - Fixed **Streamer Live** dock tile (`streamer:live`) to show Live TV Continue Watching channels just like pinned channel shortcuts.
+- **Streamer Controls, Security, Quick Settings & LAN Remote**:
+  - Added **App Locker** with D-Pad PIN masked input, unlock focus handling, and `DPAD_RIGHT` navigation from App Locker directly to the unlock code field.
+  - Added **AutoStart on Boot** manager.
+  - Added **Smart Resume** wake-up card with 15s timeout and focus trap.
+  - Added **Ad Block Private DNS** Quick Settings tile (with long-press) and **LAN Remote** controls, **Notification History** panel, and Quick Settings clipping fixes.
+  - Preserved focused tile across Quick Settings panel rebuilds, and fixed focus briefly hopping to the first dock app when dismissing Quick Settings into another overlay (e.g. Open Streamer Settings).
+  - Added **QR & web portal APK/APKS/XAPK installer** and smooth scrolling across all **LAN Remote** tabs (`Remote`, `Apps`, `Settings`, `Controls`).
+  - Added **BT remote connected** alert mute toggle and top-bar-safe popup layout.
+  - Protected core D-Pad and Enter navigation keys from accidental interception in **Button Mapper**, and added **Streamer Live** to Button Mapper.
+- **Screensaver, Weather, Files & Music**:
+  - Added lightweight 40% opacity **Screensaver Widgets** (clock, weather, cricket, Now Playing) across all screensaver modes (Dream, Overlay, and In-place).
+  - Added **Live TV Now Playing** to screensaver widgets via zero-overhead `LiveTvPlaybackManager.peekActiveChannelName()`.
+  - Fixed dead arrow keys after waking from screensaver via **Back** or **Home** by restoring `homeFocusable(true)`, `topBar` focusability, fallback targets, and an `80ms` post-detach safety re-request.
+  - Added **CPCB Indian AQI** standards for India locations (keeping European standards for other countries).
+  - Enhanced **Streamer Files** with navigable Favorites, persisted view/sort, hidden filter, MediaStore categories, and improved sidebar focus contrast.
+  - Enhanced **Streamer Music** with clean header icon, lyrics polish (`SyncedLyricsEngine`), standby playback/error fixes, and live progress bar ticker in video and fullscreen mode.
+- **Performance, Navigation & Stability**:
+  - Added Frame-1 dock snapshot with silent reconcile, `AppThumbnailCache` optimizations, deferred non-Frame-1 IPC, `prefs.all` `folderPathMap` scan & live wallpaper deferral, updated `baseline-prof.txt` baseline profile, `StartupTimeline` logging, and converted Page-2 catalogs (`layout_catalogs_page2.xml`), cricket modal (`layout_cricket_modal.xml`), and legacy `topBar` container (`layout_topbar_legacy.xml`) to `ViewStub`s.
+  - Guarded `TrafficStats` against `DeadSystemException` in `PersistentTrafficOverlay` (fixes `STREAMER-LAUNCHER-W`), fixed CC deduplication, overlay offsets, `PersistentClockOverlay` date updates, `LiveTvPlayerHudOverlay` polish, `UpdateManager` / `BugReportHelper` updates, and Control Hub SVG sizing/alignment.
+  - Replaced stubbed `launcherSettings` fallback with `quickSettingsButton` / `liveTvButton` in `homeNav` / `searchNav`.
+  - Wired new features into deferred page-2 catalogs and Backup & Restore.
+  - Distinguished `HomeOverride` crash-disable from manual toggle off and updated to **Sentry 8.69.1** with Session Replay (`onErrorSampleRate = 1.0`, `sessionSampleRate = 0.1`).
+
+---
+
 ## [v4.7.2] - 2026-12-16
 ### Added, Fixed & Enhanced (vs v4.7.1)
 - **Streamer Music Video Mode & Fullscreen Playback**:
