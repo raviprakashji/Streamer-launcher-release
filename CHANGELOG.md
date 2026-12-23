@@ -1,3 +1,8 @@
+## [v4.8.2] - 2026-12-24
+### Fixed (vs v4.8.1)
+- **Discover catalogs navigation deadlock**: Added a `650ms` safety timeout tied to `pageTransitionToken` in `returnFromPage2ToPage1()` and reset `isReturningToPage1` in `resetToHomePage1()` and `handleInProcessHomePress()` so canceled nested transitions can no longer leave users stuck on Discover.
+- **Same-version hotfix display in Updates**: Removed the redundant `newerVersion(...)` check inside `showUpdatesSubpage()` so it trusts `UpdateManager`'s `info.hasUpdate` flag and properly shows the clickable install row for future same-version hotfixes.
+
 ## [v4.8.1] - 2026-12-24
 ### Added, Fixed & Enhanced (vs v4.8)
 - **Custom JSON Wallpaper & Smooth Wallpaper Transitions**:
