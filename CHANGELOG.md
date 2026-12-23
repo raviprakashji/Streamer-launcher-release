@@ -1,3 +1,35 @@
+## [v4.8.1] - 2026-12-24
+### Added, Fixed & Enhanced (vs v4.8)
+- **Custom JSON Wallpaper & Smooth Wallpaper Transitions**:
+  - Added **Custom JSON Wallpaper** rotating batch engine (`30` batch / `50` pool, `30m` default rotation, `12h` refresh, `15m` failed retry backoff, `2 MB` JSON cap, `25 MB` image cap, HTTPS-only redirects) with zero-dependency `org.json` dot-notation path resolution (`data.path`, `data[0].path`, `results.urls.regular`, root array `download_url`).
+  - Added one-tap presets (**Wallhaven SFW Toplist 1080p+**, **Wallhaven SFW Nature**, **Picsum Photos**), TV setup submenu (Presets, Endpoint URL, Image JSON path, Optional HTTP headers, Test endpoint, Rotation, Next, Fetch 30, Clear cache, Cached count), and **Custom JSON Wallpaper** card in **Add from Mobile** with delta-only save and masked header preservation.
+  - Added optional single/multi-line HTTP header support (`Authorization`, `X-API-Key`, `User-Agent`) with CR/LF stripping, auth headers restricted to the JSON endpoint host (only `User-Agent` forwarded to image CDNs), masked display/logs, and sensitive headers stripped from plaintext backups.
+  - Automatically skips portrait images (`outHeight > outWidth`), fits every landscape image to uniform `1920×1080` (`16:9`) via `WallpaperHelper.fitWallpaper`, and backs up/restores URL, JSON path, rotation interval, and non-sensitive headers.
+  - Replaced `TransitionDrawable` with an independent two-`ImageView` `centerCrop` crossfade (`R.id.wallpaper` + `R.id.wallpaperCrossfade`) to eliminate scaling/aspect-ratio jumps during and after wallpaper changes.
+- **Live TV IPTV Upgrade, Multi-View & Reminders**:
+  - Added **VOD seeking & scrubbing** (`−10s / +10s` on single DPAD Left/Right, hold-to-scrub, seek bar, media keys) and persistent **VOD resume position** across channel switches and restarts.
+  - Added **Auto-play last channel** (on by default), **Numeric channel entry (`0–9`)**, **Catch-up / Archive playback** (`catchup-days` / `tv_archive`), and **Sleep timer** (`15 / 30 / 60 / 90 min` or end of current program).
+  - Added **Audio Track & Video Quality** selector (`Auto / 4K / 1080p / 720p / 480p`) and Sleep timer in Streamer Launcher–style menus, plus consistent compact **`i` Stream Info ("Stats for Nerds")** icon pill showing resolution, fps, bitrate, codecs, and dropped frames.
+  - Added **per-source HTTP headers** (`User-Agent`, `Referer`, `Origin`, plus `#EXTVLCOPT:` tags in M3U and optional fields in Add from Mobile).
+  - Upgraded **Multi-View channel picker** with top source selection and category/sub-category filters matching Live TV home, respected hidden categories/sub-categories/channels, and fixed channel list overflow over dropdowns.
+  - Long-pressing a future EPG program and choosing **Set reminder** now directly sets the reminder for that program's start time without a time picker.
+- **Streamer Music Playback Recovery, Video Matching & Stream Info**:
+  - Added 5-part playback recovery: `DefaultLoadErrorHandlingPolicy(3)` transient IO retries, 10s mid-playback stall watchdog with position-preserving re-resolve/fallback (max 2 attempts), state-complete `togglePlayPause()`, broadened recoverable errors (`410`, `EOF`, `SocketTimeoutException`, `Source error`), buffering spinner + Pause icon sync, and `MusicPlayback` state-transition logging.
+  - Added YouTube PO-token helper, JioSaavn 320 kbps fallback, faster extraction, hiding/disabling the **Video** toggle when no playable video stream exists, and improved counterpart video scoring (`v2:`) so audio and video tracks match accurately.
+  - Added compact **`i` Stream Info ("Stats for Nerds")** pill across all 3 Music modes (audio-only, non-fullscreen video, fullscreen video) with shared toggle state and `1s` refresh; audio mode displays the dark glass box inset inside the playback card over the album art with zero spillover.
+- **Idle Mode, Dim Homescreen Components & Screensaver Timing**:
+  - Fixed **Idle Mode Timeout vs Ambient (Screensaver)** so returning via Back/Home shows the full active UI and restarts the idle timer from zero instead of resuming already dimmed.
+  - Fixed **Home button** not cleanly exiting dim mode by calling `resetDimTimer()` in `onNewIntent()`, `handleInProcessHomePress()`, `resetToHomePage1()`, and `finishPage1Bloom` instead of restoring only the dock.
+  - Standardized **Dim homescreen components** to **Option A** (**ON = `40%` opacity**, **OFF = hidden `0%`**), added **`Dim Clock widget`** toggle (default ON, backed up/restored), fixed inverted `dim_continue_watching` logic in `refreshWatchNext()`, and hid **Focused app preview**, **Live TV Channel Glance**, and **Radial blur** when dimmed.
+  - Renamed **`Cricket score pill`** → **`Match scores pill`** in Screensaver widgets.
+  - Expanded `openScreensaverSettings()` intent chain for Android TV / Google TV Ambient screens and added an in-app **Screensaver timeout picker** fallback (`1 / 2 / 5 / 10 / 15 / 30 min` / `Never` + `Open TV Settings`) using `WRITE_SETTINGS` → paired `LocalAdbManager` → `ACTION_MANAGE_WRITE_SETTINGS`.
+- **Performance, Visual Polish, Settings & ESPN-Only Migration**:
+  - Eliminated jarring **Streamer Settings** scroll on low-RAM TV GPUs by removing `requiresFadingEdge="vertical"` offscreen `saveLayer`, enabling `clipChildren` / `clipToPadding` on `SmoothTvScrollView`, tuning spring `omega0` (`10.0f` → `16.0f`), and adjusting key-repeat delay (`75ms` → `110ms`).
+  - Kept header icons, clock, date, weather, and HDMI badge white when **Photo Fade** is active, and removed `if (themeChanged)` guards so contrast refreshes reliably whenever wallpapers load or switch.
+  - Fixed **All Apps** clipping in `All Apps → Home → Discover` order with whole-row-aligned bottom scrolling and `clipChildren="true"`.
+  - Disabled **Clock format** row (`Digital only`) when **Clock style** is set to Analog.
+  - Completed **ESPN-only match scores** migration (removed CricketData API key from Add from Mobile and score fetching), fixed `STREAMER-LAUNCHER-Z`, fixed Sports Hub cards flashing light-to-dark on open (`fill.alpha = 255`), and made **Add from Mobile** save only changed fields.
+
 ## [v4.8] - 2026-12-22
 ### Added, Fixed & Enhanced (vs v4.7.2)
 - **Sports Hub & Match Scores**:
