@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v4.8.2-blue?style=flat-square"></a>
+  <a href="https://github.com/raviprakashji/Streamer-launcher-release/releases/latest"><img alt="Version" src="https://img.shields.io/badge/Release-v5.0-blue?style=flat-square"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-3.1%20MB-success?style=flat-square">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-3.6%20MB-success?style=flat-square">
   <img alt="Ad-Free" src="https://img.shields.io/badge/Ads-None-brightgreen?style=flat-square">
    <img alt="Total Downloads" src="https://img.shields.io/github/downloads/raviprakashji/Streamer-launcher-release/total?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square"></a>
@@ -86,18 +86,22 @@ Home Screen Live Scores & Match Schedule |
 
 ## Key Features
 
-- **Ultra-Light Android TV & Fire TV Launcher (`3.1 MB` APK)**:
+- **Ultra-Light Android TV & Fire TV Launcher (`3.6 MB` APK)**:
+  - **Liquid Glass UI & tvOS-Style Top Bar**: Unified live backdrop-blurred dark Liquid Glass across the top bar pill rail (`Icon + Text` default with `Liquid Elastic` slide animation, plus `Pure text` and `Only icons`), horizontal **`Clock | Date | Weather`** capsule, Score and Now Playing pills, Quick Settings, Notifications, Power Menu, Bluetooth, Settings sheet, `holdMenu` popovers, Continue Watching / Channel cards, shelf tabs, and frosted dock.
+  - **Continue Watching & Channels Tabs**: Per-app Watch Next and channel shelves (with YouTube, TizenTube, and SmartTube separated by package), smooth A/B TMDB card backdrop and title logo previews, YouTube thumbnail backdrops with softened pillarboxes, and **Streamer Music** dock channels (**`Jump back in`**, **`Release Radar`**, **`Favorites`**) with `=w544-h544` thumbs and crisp focus backdrops.
+  - **Home-Only Picture-in-Picture (PiP)**: Smooth frame-handed Live TV PiP directly on the homescreen sharing a single `SurfaceTexture` across fullscreen and PiP.
   - Integrated date, center-aligned weather, **Digital / Architectural Analog Clock** toggle (minimalist geometric dial with live sweeping second hand and adaptive light/dark wallpaper contrast), and optional live **Traffic Meter** (`↑↓` speed / `No internet` pill) with fast pre-cached cold-boot wallpaper and dock startup.
-  - **Universal Now Playing Pill**: Displays and controls **Streamer Music**, **Live TV**, background-playing Android TV apps (Spotify, YouTube Music, VLC, Plex, etc.), and **casted playback** (Google Cast / Spotify Connect) via `MediaWatchService`, with album art or app-icon fallback, Play/Pause, Next, `×` Stop & Dismiss, and click-to-open.
+  - **Universal Now Playing Pill**: Displays and controls **Streamer Music**, **Live TV**, background-playing Android TV apps (Spotify, YouTube Music, VLC, Plex, etc.), and **casted playback** (Google Cast / Spotify Connect) via `MediaWatchService`, with album art or app-icon fallback, Play/Pause, Next, `×` Stop & Dismiss, click-to-open, and full **Music queue persistence** across cold boot.
   - Standalone **Fire TV / Fire OS** compatibility alongside Android TV & Google TV: one-command ADB Home/permission setup & `BOOT_COMPLETED` auto-launch without **Launcher Manager**, **Accessibility Manager**, or disabling the stock Amazon launcher, plus native **LAN QR ADB Setup** (`RemoteSetupServer`) and Fire TV custom screensaver interception.
-  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, **Multi-View**, channel search, channel/group hide & unhide, live preview, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, automatic background source/EPG refresh, and automatic force-refresh + replay on expired stream tokens (`HTTP 401/403`).
-  - **Apple TV Aerials Screensaver**: Stream `114` curated 4K/1080p **Aerials** across **Space**, **Cities**, **Underwater**, **Landscapes**, and **Mix** with live `DPAD_UP` scene switching, **Slow-motion aerials** (`0.75x`), persistent **Clock & Traffic Meter** overlay support across all screensavers, and automatic **Aurora Flow + Clock** fallback when offline.
-  - **Streamer Music Hub**: Regionalized YouTube Music Home/Discover/Explore shelves, **Audio / Video** playback mode with 2-pane Video + Lyrics and **Fullscreen Video** (10s DPAD scrubbing, auto-hiding HUD, clickable Artist navigation), **♥ Favorites** tab for liked songs/artists/playlists, radio & playlists with automatic **Radio continuation** after an album finishes, synced lyrics with multi-source matching, and optional **Transliteration to English (except Devanagari)** for non-Hindi, non-Latin scripts.
-  - **All Apps Grid Feature Tiles & Snake Infinite Folders**: Add **Streamer Controls**, **Streamer Music**, **Streamer Files**, and **Streamer Live** directly to the All Apps grid with custom compact WebP icons and persistent custom order/dock pins across restarts, plus scrollable 17+ item folder popups in both App Dock and All Apps with **snake infinite D-Pad navigation** (`Left`/`Right` across rows and `0 ↔ last`, plus `Up`/`Down` row wrapping).
-  - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** (2/3-column layout toggle) to add, remove, reorder, and reset active tiles across **built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **RAM Cleanup**, **Screenshot**, **Mute Audio**, **Power Menu**, and launcher features) plus **My Shortcuts** tiles.
-  - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code with iOS-glass navigation, smartphone D-pad, Keyboard & Power Menu buttons, media/app-launch control, mirrored **Streamer Settings** with live apply & wallpaper upload, and phone-native **SIMKL**, **Cricket**, **MDBList**, and **IPTV** setup forms.
+  - **Built-in Live TV Guide (`GuideActivity`)** with TiviMate-style EPG grid, **Multi-View**, **Liquid Glass Channel Glance** preview (with below-video `LIVE` status dot and focusable mute toggle), channel search, channel/group hide & unhide, full-screen playback, channel zapping, country auto-detection from Weather, favorites, **Manage Live TV Sources** in-guide sidebar, custom **M3U / M3U8**, **Xtream Codes**, **Stremio JSON**, and **JSON Playlist** source support (via URL, local file picker, or **Phone QR Setup**), **Widevine / ClearKey / PlayReady DRM** & DASH/HLS playback, **Background Playback** with Home Screen Live TV pill, automatic background source/EPG refresh, and automatic force-refresh + replay on expired stream tokens (`HTTP 401/403`).
+  - **Apple TV Aerials & Screensaver Widgets**: Stream `114` curated 4K/1080p **Aerials** across **Space**, **Cities**, **Underwater**, **Landscapes**, and **Mix** with live `DPAD_UP` scene switching, **Slow-motion aerials** (`0.75x`), **Activation** options (`Off`, `Double-press Back`, `Default TV timing`), independent **Custom JSON wallpaper** source, horizontal Liquid Glass `Clock | Date | Weather` widget, **live synced lyrics on Screensaver** (`Normal` / `Big` / `Bigger` full-canvas left-aligned), persistent **Traffic Meter** overlay, and automatic **Aurora Flow + Clock** fallback when offline.
+  - **Streamer Music Hub**: Regionalized YouTube Music Home/Discover/Explore shelves, **Audio / Video** playback mode with 2-pane Video + Lyrics and **Fullscreen Video** (10s DPAD scrubbing, auto-hiding HUD, clickable Artist navigation), **♥ Favorites** tab for liked songs/artists/playlists, radio & playlists with automatic **Radio continuation** after an album finishes, synced lyrics with multi-source matching, **`↻ 1/N` candidate switcher**, **Plus Jakarta Sans** + **Noto Sans Devanagari** typography across all lyrics surfaces, isolated `:potoken` process, and optional **Transliteration to English (except Devanagari)** for non-Hindi, non-Latin scripts.
+  - **All Apps Grid Feature Tiles & Snake Infinite Folders**: Add **Streamer Controls**, **Streamer Music**, **Streamer Files**, **Streamer Live**, and **Streamer Sports** directly to the All Apps grid with custom compact WebP icons and persistent custom order/dock pins across restarts, plus scrollable 17+ item folder popups in both App Dock and All Apps with **snake infinite D-Pad navigation** (`Left`/`Right` across rows and `0 ↔ last`, plus `Up`/`Down` row wrapping).
+  - **Customizable Quick Settings Panel**: Dual-pane **Quick Settings Editor** (2/3-column layout toggle) to add, remove, reorder, and reset active tiles across **built-in tiles** (including **Sleep Timer**, **Audio Out**, **VPN**, **Anim Scale**, **LADB Mode**, **Traffic Meter**, **RAM Cleanup**, **Screenshot**, **Mute Audio**, **Power Menu**, **Reminders**, and launcher features) plus **My Shortcuts** tiles and **clickable system notifications** with `FLAG_AUTO_CANCEL` and app-launch fallback.
+  - **LAN Remote Control Portal** (`assets/remote/index.html`) paired over local Wi-Fi QR code with iOS-glass navigation, smartphone D-pad, Keyboard & Power Menu buttons, media/app-launch control, mirrored **Streamer Settings** with live apply & wallpaper upload, and phone-native **SIMKL**, **MDBList**, **Custom JSON**, and **IPTV** setup forms.
+  - **Sports Hub & Match Scores**: ESPN-powered live scores, schedules, results, and upcoming match reminders across cricket, football, basketball, and tennis with weather-city timezone formatting and score dropdown long-press details.
   - **Focused App Preview & Native System Popups**: Zero-overhead **Focused App Preview** above Continue Watching / Dock, plus floating top-right **Native System Alert Popups** (USB, Bluetooth, connectivity) across all screens.
-  - **Minimalist & Video Wallpapers + Screen-Off Mode**: On-demand auto-rotating **Minimalist** wallpapers, dark `#000000` + SL vector loading placeholder, **Screen Off** floating display-sleep overlay, custom **Icon Shapes**, and **Lock & Move** continuous `DPAD Up/Down` reordering.
+  - **Minimalist & Video Wallpapers + Screen-Off Mode**: On-demand auto-rotating **Minimalist** and phase-aligned **Custom JSON** wallpapers, dark `#000000` + SL vector loading placeholder, **Screen Off** floating display-sleep overlay, custom **Icon Shapes**, app-color focus glow with orbiting **`App in focus`** border toggle, and **Lock & Move** continuous `DPAD Up/Down` reordering.
   - Liquid-glass app dock (`DockPillView`) with adaptive contrast over dark and light wallpapers, supporting up to **8 apps**, custom icon sizing, app icon tinting, and focus ring accent colors.
   - Compatible with **Projectivy, ADW, Nova, and Lawnchair icon packs** (`Apply icon pack` & long-press `Choose from icon pack`), custom icon uploads, and one-click Projectivy Icon Pack APK installation.
   - Rearrange or remove apps from the dock.
@@ -105,7 +109,7 @@ Home Screen Live Scores & Match Schedule |
   - Configurable home screen dimming during a selected time interval.
 - **Built-in File Manager & LocalSend v2**:
   - TV-friendly file manager designed for remote D-pad navigation with pure-Kotlin **exFAT / FAT32** USB Mass Storage OTG support, in-app image previews, and **image slideshow** playback.
-  - LocalSend v2 built in with dual HTTP/HTTPS server support, Ethernet/multicast peer discovery, and MediaStore fallback for local wireless transfers.
+  - LocalSend v2.2 built in with dual HTTP/HTTPS server support, session/token security, Ethernet/multicast peer discovery, and MediaStore fallback for local wireless transfers.
   - Open LocalSend directly from the File Manager to send and receive files between devices.
 - **Streamer Controls & Couch Curfew Parental Controls**:
   - Built-in **Streamer Controls** workspace featuring **Control Hub** (live RAM, network RX delta, speed burst test, and system telemetry updating every 3 seconds), **Running Tasks** (`totalPSS` memory breakdown and background task cleanup), **Quick Presets**, **Activity Explorer**, **My Shortcuts**, and **App Compiler** with Local ADB (`LADB`) elevation.
@@ -194,12 +198,12 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 |  - Streaming TV Calendar (16-day Win) |  - Streamer Music Player & Visualizer |
 |  - YouTube Music & Audio Extractor    |  - Status Bar Now Playing Pill Widget |
 |  - Single-Flight Request Coalescing   |  - DockPillView (Frosted Blur Glass)  |
-|  - LocalSend LAN Engine (v2 Protocol) |  - Ambient Dimmer Alpha Controller    |
+|  - LocalSend LAN Engine (v2.2 Protocol)|  - Ambient Dimmer Alpha Controller    |
 |  - Streamer Files Manager & Installer |  - Dynamic Backdrop & Wallpaper Sync  |
-|  - Backup & Restore JSON Engine       |  - Live Cricket Ticker Pill & Overlay |
+|  - Backup & Restore JSON Engine       |  - Live Match Score Ticker & Overlay  |
 |  - Android WatchNext Provider         |  - Media Player Relay Accessibility   |
-|  - CricketData Live Score Engine      |  - TV Calendar Modal & Timeline View  |
-|  - Button Mapper Input Handler        |  - LocalSend Modal & File Transfer UI |
+|  - ESPN Live Score & Sports Engine    |  - TV Calendar Modal & Timeline View  |
+|  - Button Mapper & Stream Info Overlay|  - LocalSend Modal & File Transfer UI |
 |  - SurfaceFlinger Hardware Screenshot |  - Hardware HDMI / AV Input Switcher  |
 +---------------------------------------+---------------------------------------+
 |                          Hardware & Media Pipeline                            |
@@ -208,7 +212,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 |  - RGB_565 Decoded Bitmaps & Texture Recycling (Zero GC Stalls, Low Heap)     |
 |  - Asynchronous Background Watched Cache Warmup (0 ms Main-Thread Disk I/O)   |
 |  - SurfaceFlinger HardwareBuffer Direct Capture (Android 14 API 30+ Compliant)|
-|  - R8 Full-Mode Minification & WebP/Asset Optimization (3.1 MB APK)           |
+|  - R8 Full-Mode Minification & WebP/Asset Optimization (3.6 MB APK)           |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -239,7 +243,7 @@ Streamer Launcher is strictly engineered for low-memory, entry-level Android TV 
 
 ### Option 1: Direct APK Download
 Download the latest pre-compiled release from the [Releases Page](https://github.com/raviprakashji/Streamer-launcher-release/releases/latest) (see [CHANGELOG.md](CHANGELOG.md) for release notes):
-- **Streamer.launcher_v4.8.2.apk** (3.1 MB)
+- **Streamer.launcher_v5.0.apk** (3.6 MB)
 
 ### Option 2: Install via ADB
 ```bash
@@ -247,7 +251,7 @@ Download the latest pre-compiled release from the [Releases Page](https://github
 adb connect <your-tv-ip>:5555
 
 # 2. Install the APK
-adb install -r "Streamer.launcher_v4.8.2.apk"
+adb install -r "Streamer.launcher_v5.0.apk"
 ```
 
 ### Standalone ADB Home & Permissions Setup
@@ -258,12 +262,13 @@ Streamer Launcher uses `WRITE_SECURE_SETTINGS` (and on Fire TV 7+, ADB shell ele
 ```bash
 adb shell pm grant com.streamer.launcher android.permission.WRITE_SECURE_SETTINGS
 adb shell cmd package set-home-activity com.streamer.launcher/.MainActivity
+adb shell pm grant com.streamer.launcher android.permission.READ_TV_LISTINGS 2>/dev/null
 adb shell cmd notification allow_listener com.streamer.launcher/com.streamer.launcher.MediaWatchService
 ```
 
 **Fire TV / Firestick (Standalone — No Launcher Manager / Accessibility Manager Required):**
 ```bash
-adb shell "pm grant com.streamer.launcher android.permission.WRITE_SECURE_SETTINGS; cmd package set-home-activity com.streamer.launcher/.MainActivity 2>/dev/null; appops set com.streamer.launcher ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null; appops set com.streamer.launcher GET_USAGE_STATS allow; appops set com.streamer.launcher SYSTEM_ALERT_WINDOW allow; appops set com.streamer.launcher MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; pm grant com.streamer.launcher android.permission.READ_EXTERNAL_STORAGE 2>/dev/null; pm grant com.streamer.launcher android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null; cmd notification allow_listener com.streamer.launcher/com.streamer.launcher.MediaWatchService 2>/dev/null; am start -n com.streamer.launcher/.MainActivity --ez setup_enable_home true 2>/dev/null"
+adb shell "pm grant com.streamer.launcher android.permission.WRITE_SECURE_SETTINGS; cmd package set-home-activity com.streamer.launcher/.MainActivity 2>/dev/null; appops set com.streamer.launcher ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null; appops set com.streamer.launcher GET_USAGE_STATS allow; appops set com.streamer.launcher SYSTEM_ALERT_WINDOW allow; appops set com.streamer.launcher MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; pm grant com.streamer.launcher android.permission.READ_EXTERNAL_STORAGE 2>/dev/null; pm grant com.streamer.launcher android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null; pm grant com.streamer.launcher android.permission.READ_TV_LISTINGS 2>/dev/null; cmd notification allow_listener com.streamer.launcher/com.streamer.launcher.MediaWatchService 2>/dev/null; am start -n com.streamer.launcher/.MainActivity --ez setup_enable_home true 2>/dev/null"
 ```
 
 **Steps:**

@@ -1,3 +1,157 @@
+## [v5.0] - 2026-12-31
+### Added, Enhanced & Fixed (vs v4.8.2)
+
+#### Liquid Glass UI & Top Bar Navigation
+- **Liquid Glass engine & live backdrop blur**: Added shared glass tokens, drawables, and live/cached backdrop blur sampling (supporting static bitmaps, crossfades, and dynamic backdrops).
+  - Replaced double-border sheen with a single directional rim across pills and cards.
+  - Locked pills to calibrated dark glass (fixing washed-out light pills and overlay ghosting) with adaptive bright-wallpaper chrome glass.
+  - Synced blur updates immediately with zero lag across wallpaper switches, Continue Watching (CW) backdrops, live video, minimalist CW cards, pooled cards, and frosted dock (including `frostedVeilShader` Int cast fix).
+- **tvOS-style Top Bar Pill Rail & Top Bar Settings**:
+  - Added `Pure text`, **`Icon + Text` (default)**, and `Only icons` styles, plus slide animation options (**`Liquid Elastic` default**, `Crisp Spring`).
+  - Locked `topBarLabel` strictly to `Only icons` mode and synced the rail whenever Live TV or Search visibility changes.
+  - Pinned the right edge, replaced the Zen Mode exit jump with a smooth ~150ms fade-swap, restored long-press Quick Settings → System Settings, mirrored `upFromTopEdge`, moved icon loading onto `AppExecutors.imageIo`, and fixed return focus after exiting QS/menus.
+- **Horizontal Clock | Date | Weather Glass Pill**:
+  - Added the compact horizontal capsule layout (`Clock | Date | Weather`), locking Clock style under Glass pill mode.
+  - Center-aligned the date row under both digital and analog clocks, and routed `DPAD_UP` from Score and Now Playing pills to the Glass pill weather section.
+- **Score & Now Playing Glass Capsules**:
+  - Upgraded both pills to Liquid Glass capsules, matched Now Playing pill height to the Score pill (`31dp`), sharpened text contrast and unfocused fill opacity, and added padding plus divider spacing around the Now Playing info focus pill.
+- **Unified Overlays, Menus & Quick Settings**:
+  - Unified Quick Settings, Notifications, Power Menu, Bluetooth Connected Devices, Score dropdown, Streamer Settings floating sheet, `holdMenu` popovers, `AerialScenePickerBar`, CW cards, channel cards, shelf tabs, and frosted dock onto Liquid Glass.
+  - Inverted `+` / `-` edit-mode badges on focused white QS tiles, reused QS tile views/backgrounds across opens and refreshes, removed the QS→Settings flash, and sped up overlay transitions.
+  - **Clickable system notifications**: Tapping notifications in the QS Notifications panel now opens them via `PendingIntent`, honors `FLAG_AUTO_CANCEL`, and falls back to launching the source app for expired/history-only items.
+  - **Reminders from QS**: Opens the Watch Reminders dialog cleanly over QS without screen flashing and restores entry-point focus on Back.
+  - **QS `DPAD_RIGHT` focus routing**: Strictly prioritizes `Now Playing → Score → Weather → 1st dock app` based on availability.
+  - **Power Menu**: Widened panel, shortened confirm titles to prevent truncation, and reset confirm state immediately when focus leaves a tile.
+  - **Notifications hygiene**: Auto-clears notifications older than 24 hours and filters out the Streamer Home button accessibility reminder.
+  - **Animation scale persistence**: Keeps saved QS animation scale intact across late boot and wake resets.
+
+#### Continue Watching, App Channels & Backdrop Previews
+- **Continue Watching & Channels Tabs**:
+  - Added per-app **Continue watching & Channels** tabs with `Where it shows` and `Card style` cyclable on click, Backup & Restore sync, and remote config support.
+  - Granted `READ_TV_LISTINGS` in ADB, QR, and LADB setup commands.
+  - Separated **YouTube**, **TizenTube**, and **SmartTube** CW rows by package name so they no longer merge or overlap.
+  - Retains up to 20 Watch Next items per app (without changing Classic top 20), pins shelf heights against bounce, adds lazy fallback tabs with a CW-first cold-boot guard, tightens CW/tab/preview gaps (`Gravity.BOTTOM`), aligns Classic tabs and row flush at `48dp`, shows shortened `· <App>` shelf hints in both Classic and Minimalist, pins the active dock tile & focus label while browsing CW/channels, and resyncs `homeGap` when tab/title visibility changes.
+  - Added per-tab SWR caching, disk persistence, coalesced discovery scans, 300ms thumbnail gating, idle prefetch, tab-focus sync, and probe error logging.
+- **TMDB & YouTube Card Backdrop Previews**:
+  - Added smooth A/B **Card backdrop preview** with high-res textless TMDB backdrops and title logos (`0ms` RAM / `40ms` disk dwell), inflated lazily via `cwPreviewStub`.
+  - Added YouTube thumbnail backdrops across CW and channel cards, local MediaSession backdrop saving, fallback ladders, and poster decode failure logging.
+  - Linked YouTube CW items to video IDs (hiding unplayable entries), stopped upscaling small `<480px` MediaSession thumbnails, and softened baked YouTube `1:1` pillarboxes with blurred ambient feathered wings.
+- **Streamer Music Dock Channels**:
+  - Added **`Jump back in`**, **`Release Radar`**, and **`Favorites`** (`8` liked songs + `6` favorite artists + `6` favorite playlists/albums; empty tabs hidden; `1:1` square art) when Streamer Music is pinned on the dock.
+  - Upgraded channel card thumbnails to `=w544-h544` and added crisp focus backdrops (songs prefer `maxresdefault.jpg` / `hq720.jpg` first with `=w1200-h1200` cover fallback and feathered ambient wings; wide artist banners stay full-bleed).
+- **CW / Channels / Sofadrop / Discover Hardening**:
+  - Hardened TMDB matching (Unicode, sports `vs`, noise regexes, `404`/`429`/transient error handling, `preferTv` fallback, `isStale`), MediaController IPC off main thread, `BitChordYtMusicClient` session locking, YT Music bootstrap, Discovery null-safety, CW startup/scrim Z-order/Option A glow race/rapid-reentry timers/pooling/caches, and `RecyclerView.findContainingItemView` null-guards (**Fixes `STREAMER-LAUNCHER-18`**).
+  - Fixed Sofadrop TV IMDb IDs, flipped cert values, logo/backdrop picking, recency, providers, retries, persisted SIMKL anime ID mapping (ending 15-call N+1), and `6 MB` download cap.
+  - Cached Discover feedback JSON & dismissed IDs in memory with atomic writes, switched Discover cards to `ViewOutlineProvider` + `RGB_565` (`1280px` cap, skipped backdrop LRU, pooled HTTP, debounced IMDb), and fixed the `SELECT` feedback branch.
+
+#### Home-Only Picture-in-Picture (PiP)
+- Added **Home-only PiP** with smooth frame handoff (sharing a single `SurfaceTexture` across fullscreen and PiP), removed the `getBitmap`/morph stall, kept `GuideActivity` warm, moved `ZZZ` to settings, and fixed `infoBtn` tint.
+- Suppressed automatic screensaver during active PiP (while still permitting manual screensaver launch), fixed entry flash/focus/scrim/scroll issues, and prevented `onResume` dock focus restore from stealing Home PiP focus.
+
+#### Streamer Music, Synced Lyrics & PO Token
+- **Cold-Boot Queue Persistence**: Persists and restores the full queued playlist across reboot/cold boot (**Music only, never Live TV**) and registers the Now Playing pill listener at boot.
+- **Synced Lyrics Typography & Fixes**:
+  - Applied bundled **Plus Jakarta Sans** + **Noto Sans Devanagari** (Regular `400` + Bold `700`, OS fallback for other scripts) across **Homescreen**, **Screensaver**, **Streamer Music player**, and **`MusicHudOverlay`**.
+  - Restored cold-boot homescreen lyrics and prevented stale queue `posMs` when resuming from the Now Playing pill.
+  - Restored background LRCLib candidate search after `/api/get` returns synced lyrics so the **`↻ 1/N` switcher** is available again.
+  - Exported and restored per-song lyric sync offsets (`music_lyric_offset_*`) in **Backup & Restore**.
+  - Left the lyrics area blank on cut videos whose duration differs by more than `15s`.
+- **Video Mode & Counterpart Matching**:
+  - Restored counterpart video probing so the Audio/Video toggle appears, kept video mode playing continuously when minimized to the background pill, and scoped the Stream Info overlay to the Playing screen while pausing live wallpapers/trailers on pause.
+  - Improved official music video matching: rejected slowed, lofi, and fan-edit uploads, preferred full official MVs over lyrical/spam clips across labels/typos/movie-suffix collisions, and backfilled search durations.
+  - Prevented paused playback from resuming or showing toasts in the background.
+- **Search, Navigation & Feeds**:
+  - Kept dictated search text editable until Search is pressed, added a **Clear** button to Music, Multiview, and Icon Pack search inputs, fixed right-column `DPAD_UP` / `DPAD_DOWN` routing to `See All` on the Search All tab, and retried blank Music home feeds instead of caching empty shelves.
+- **PO Token & YouTube Client Hardening**:
+  - Isolated WebView PO-token capture into a short-lived **`:potoken`** process (removing in-process fallback, deferring fetch, blocking non-essential subresources, and keeping self-kill armed in `onDestroy` to reclaim Chromium RAM).
+  - Triggered capture on bot-check exhaustion without timeout blacklisting, hardened retry cooldowns/kill race/probe timeouts, persisted InnerTube session tokens with a charts-only loader, and rethrew `CancellationException`.
+- **Music Performance**: Lazy OkHttp `imageClient` & off-main PO-token cache load, lazy `Dispatchers.IO` scope, `trimMemory` hook, deferred video probe, 15fps waveform, lyrics sleep/off-callback, favorites caches, skipped hidden banner updates & marquee, and `setHasFixedSize` tuned cleanly across Music `RecyclerView`s.
+
+#### Live TV, Glance Preview, Trailers & Stream Info
+- **Liquid Glass Live TV Glance Preview**:
+  - Redesigned Channel Glance as Liquid Glass matching the CW/top-pill translucent blurred wallpaper tint.
+  - Moved the **`LIVE`** indicator (amber until video plays, green when playing) and **focusable mute/unmute icon badge** below the video (disabled from focus when video is not playing); kept muted by default per app.
+  - Silently pauses playing Music when unmuted and resumes immediately when muted or focus moves away; marks Live TV inactive when ExoPlayer is idle.
+- **Live TV UX & Hardening**:
+  - Replaced channel long-press menu emojis with matching vector icons, kept video track active across background minimize and reopen, and omitted duplicate programme titles matching the channel name.
+  - Kept OkHttp `publicsuffixes.gz` in APK with release verification (**Fixes `STREAMER-LAUNCHER-J`**).
+  - Replaced `startForegroundService`/`stopService` with a state machine and debounced stop (**Fixes `STREAMER-LAUNCHER-14`**).
+  - Capped low-RAM player/multiview buffers, disabled audio decoding on muted Glance previews, streamed cache parses, cleared Guide caches, cached ellipsized programme ranges in `Grid.onDraw`, and cancelled banner animations.
+- **Global Stream Info Overlay**: Added a Button Mapper **Stream Info** overlay reading live ExoPlayer stats in-process with hardened external parsing.
+- **Trailers**: Switched trailer playback to `TextureView` with a 4K fallback ladder, fixed re-attach and HUD auto-hide, and wired PO-token init, pairing, invalidation, and retry on rate limits.
+
+#### Screensaver, Widgets & Custom JSON Wallpapers
+- **Live Synced Lyrics on Screensaver**:
+  - Added **Set Lyrics on Screensaver** toggle (default **ON**, dimmed/non-clickable when Now Playing pill is off) and **Set lyrics font size** (**`Normal`**, **`Big` `14/17sp`**, **`Bigger` `22/27sp` Bold `700`** full-canvas left-aligned directly under the Now Playing pill; respects transliteration).
+- **Screensaver Widgets Polish**:
+  - Switched Screensaver Clock/Date/Weather to the horizontal Liquid Glass pill aligned to homescreen margins.
+  - Decoupled backdrop and text opacity (also on Home dim pills), tightened widget text shadows with hidden padding to avoid clip edges, vertically centered date and weather with clock, detached duplicate widgets, and skipped burn-in shifts while hidden.
+- **Activation Menu**: Added Screensaver **Activation** options (`Off`, `Double-press Back`, `Default TV timing`) with `WRITE_SECURE_SETTINGS` / Local ADB guidance when disabling TV screensaver.
+- **Independent Custom JSON Wallpaper Source for Screensaver**:
+  - Separate endpoint/config with Backup & Restore and LAN Remote setup, direct launch from the Ambient Screensaver tile, auto-refresh after switching presets, cancellation of stale in-flight fetches, and in-place progress updates without stealing focus.
+- **Wallpaper Rotation, Transitions & Stability**:
+  - Switched `1h`, `6h`, and `24h` wallpaper rotation to phase-aligned scheduling and eliminated cold-start double advance and main-thread `prepKey` I/O.
+  - Eliminated screensaver exit flash with immediate overlay removal and generation guarding; deferred `SurfaceView` removal out of window visibility traversal (**Fixes `STREAMER-LAUNCHER-16`**).
+  - Switched Aerials to `SurfaceView` with 720p/buffer caps, low-RAM `LoadControl`, shared `StreamerHttpClient` (Aerials + DRM), recycled stale bitmaps, and optimized Aurora.
+
+#### Sports Hub & Match Scores
+- **Reminders & Score Dropdown**: Added **Set/Remove reminder** for upcoming matches across all sports (populated `startMs` including tennis), opened match details in Sports Hub on score dropdown long-press (ignoring held `DPAD_CENTER` repeats), and preserved `cricketScore` focus on return.
+- **CricAPI Cleanup**: Removed dead CricAPI key UI and remote/QS plumbing; polished the Home score pill.
+- **Accuracy, Layout & Timezone Fixes**:
+  - Fixed cricket score/pause/bowled-bowler/extras/super-over parsing, tennis results/tiebreaks/sort-before-cap, NBA boxscore swaps, and nation-name word boundaries.
+  - Centered compact scorecard, modal, and team stats columns; switched cards to a 2-line layout eliminating score overlaps; used weather-city timezone for upcoming match times across all sports; showed venue or format instead of duplicating start times; fixed Sports Hub modal gap, reminder lookup, and compact selector badge order/overflow.
+- **Performance & Reliability**: Hardened feed cache concurrency, deduplication, TTLs, and ESPN schema fidelity; fixed `SportsActivity` executors, lifecycle, manifest, layout collisions, terminal UI, and TalkBack; fixed `CricketOverlay` pinning, BackupRestore prefs/reset, Screensaver pills, and StreamInfo integration; eliminated a 100% CPU disk-cache callback loop, cached date formatters, pooled feeds with ETag/today TTL/idle poll, reused origin-local card shaders, moved scorecard fetches out of `onDraw`, and added unit test suites.
+
+#### App Dock, All Apps, Icons, Folders & Shortcuts
+- **Focus Effects & Dock Polish**:
+  - Moved the **Crisp white** animated orbiting focus border to a dedicated **App in focus** toggle.
+  - Added app-color focus glow, `1.11×` lift, `2dp` ring, and wider pill padding; aligned pre-punched `ALPHA_8` halo cutouts; settled `OrbitingBorderDrawer` after `2.5s` idle with a shared `Handler`; cached glow sprites; enabled hw-accel, rounded corner clipping, and sharp `FocusRing` on the overlay dock.
+- **Icons, Apps, Folders & Shortcuts Hardening**:
+  - Preserved custom banners on built-in Streamer tiles after cold start; fixed icon-pack `None`-state desync, dock thumbnail cache races, and `cachedPackPkg` clearing.
+  - Hardened thumbnail cache, icon pack loading/picker, shape rasterizer, glow cache, App model/repository lifecycle/reconcile, folder collage/cleanup, shortcut pin/delete leaks, `INSTALL_SHORTCUT` refresh, in-place icon reset refresh, All Apps/Dock edit & focus guards, `AppLocker` enforcement, and request code `4007`.
+- **Discover & All Apps Transitions / Clipping**:
+  - Eliminated flashes navigating between All Apps and Discover (`P2 ↔ P3` keeping outgoing pages opaque and fading top-layer `allApps` over opaque `rowsScroll`).
+  - Snapped All Apps scrolling to whole rows, waited for layout before applying the initial row window on cold open, clipped scrolled-off top row labels at `paddingTop`, scrolled past previous row labels when entering from Discover, cleared accessibility focus before detaching views, fixed lazy `dockPillView` typing, and removed `setHasFixedSize(true)` on 6 search/catalog `RecyclerView`s flagged by `lintVitalRelease`.
+
+#### Focus Recovery, Home Interception, Controls & Diagnostics
+- **Entry-Point Focus Recovery**: Guaranteed `homeFocusable` and dock/entry-point focus recovery on Weather sheet HOME dismiss, Page 1 DPAD loss, Home override reentry, all external Home returns (no dock #1 flash), LocalSend launch/Back, screensaver wake (`pendingReturnFocusViewId` + Page 1 widgets), and overlay closes (QS, Cricket, Trailer, Calendar, Search, Music, Settings, WeatherSheet, StreamerControls) by transferring focus before hiding scrims or unlocking `rowsScroll`.
+- **HomeOverride & Boot Redirects**:
+  - Moved all `HomeOverride` Accessibility IPC onto a dedicated worker thread (**Fixes `STREAMER-LAUNCHER-13`**).
+  - Shortened volume bypass, added a zero-IPC Android TV Home redirect fast path, guarded against duplicate mid-boot redirects & early-boot misses, redirected Google TV `BootMode DispatchActivity` on wake, added post-resume focus grace, cached launcher flags, dropped `KEY_UP` `rootInActiveWindow` IPC, and unregistered `miTvScreenObserver` on unbind.
+- **Streamer Controls, Screen Time & Diagnostics**:
+  - Deduplicated `NetworkStats` totals by UID (no shared system UID inflation), bypassed Android 11's 5-minute `getProcessMemoryInfo` throttle for fresh PSS/storage TTLs, and aligned sidebar RAM bar, network link badge, Manage count, and Active Tasks label.
+  - Added dedicated stats executor, Kids WAL/`60s` batching, non-Kids Curfew `60s` batching + lazy `CurfewStore`, `ContentObserver`-cached DNS/MiTV state, BT/dexopt tuning, and QS leaf alpha optimization.
+  - Hardened overlays (`AppLocker`, nav, labels, clipping, fallback parity), added Button Mapper detection timeout + teardown cancel, upgraded Reminders watchdog/overlay/atomic IO/async app picker, and improved bugreport capture (`wake_trace` preservation + rapid-resume storm guard).
+
+#### SIMKL, Calendar, LocalSend, Remote, Backup, Files & i18n
+- **SIMKL & Calendar**:
+  - Stopped leaking the SIMKL Bearer token to TMDb; fixed 0-show disk cache miss, clock skew, hard-backoff, `250ms` spacing, atomic token refresh tri-state, token validation, `Semaphore(2)`, `flightKey` dedup, memory-trim protection, hydrate without disk rewrite, `ForYou` cache guard, Calendar no-fallback, POST `429` backoff, and unit tests.
+  - Streamed SIMKL JSON/OkHttp auth and moved snapshot/watched disk I/O off `publicationLock` with `fsync`.
+  - Added Calendar ETag `304`, streamed cache reads, async init, timeout cancellation, debounced detail, atomic writes, empty TMDB meta skip, raw poster byte streaming, and hoisted `SimpleDateFormat`.
+- **LocalSend v2.2 & LAN Remote**:
+  - Hardened LocalSend to pure-Kotlin **v2.2** (session/token/`409`/`422`, no redirects/proxy, scan cancel, serialized scans, idle thread expiry, pool eviction, doubled announce interval, updated test).
+  - Bounded Remote HTTP queues, made `cachedHtml` volatile, made setup server async/daemon, and serialized `LocalAdb`.
+- **Backup & Restore**: Streamed export/inspect, deleted staged restore zips, added zip-bomb caps, batched prefs commits, aligned shortcut/folder icon paths with full icon-cache clears on restore/reset, exported `zen_prev_cw_backdrop` & `music_lyric_offset_*`, shared `ZenModePrefs` (fixing fallbacks & dropping dead `zen_prev_shortcuts`), and cleared liked-songs cache on import.
+- **Files & USB OTG**: Added `UsbMassStorageClient` volume close helpers, `4 MB` thumb read cap, streamed exFAT bitmap, chunked cluster init, targeted cache invalidation, and 720p `RGB_565` previews.
+- **Networking & Weather**: Consolidated raw `HttpURLConnection` usage onto `StreamerHttpClient`, disconnected connections in `finally` (WeatherSheet, Sofadrop, ReminderLogo, Bing, Calendar), and hoisted shared `RangeBar` shader fields.
+- **Localization (`ar`, `fr`, `tr`)**: Restored double-encoded UTF-8 strings and added missing Continue Watching / Settings keys.
+- **Build**: Reused release signing config for debug builds when present.
+
+#### Performance, Memory, Storage & Cold-Boot Optimization
+- **Cold Boot & ART Baseline Profile**: Deduplicated cold-boot init, staggered post-resume GC waves, served Frame 1 dock icons from cache (deferring thumbnail encodes & full `PackageManager` reload by `1.2s`), added `StartupTimeline` phase logs, moved hidden home views behind `ViewStub`s (`auroraWallpaper`, `wallpaperPlaceholder`, `clockRight`, `cwPreview`, `homeLyrics`, `homePip`), and fixed/expanded `baseline-prof.txt` for `MainActivity`, `HomeOverride`, and startup classes.
+- **Storage Offloading (`JsonFileStore`)**: Added atomic `fsync` + `.bak` recovery `JsonFileStore` and migrated `simkl_watched_cache`, `cached_watch_progs`, `dock_snapshot_v1`, and large `home.xml` JSON blobs out of `SharedPreferences`; guarded/debounced `last_dock_pkg`; cached Live TV progress & Music liked songs in memory; capped non-M3U reads to `6M` chars; dropped poster/SearchImageLoader `fsync` with `24 MB` prune; dropped duplicate `button_mappings`.
+- **Sentry & R8**: Disabled Session Replay, tracing, and non-crash telemetry in production (removing auto-init/perf providers and replay artifact); trimmed redundant broad R8 keep rules and disabled `allowBackup`.
+- **Rendering, Animations & Input**: Exact closed-form critically-damped spring in `SmoothTvScrollView`; paused infinite animations on window hide & guarded `AuroraLiveView` resume; throttled orbiting border to `30fps`, `SmartResume` ring to `10fps`, and cancelled `DockPill` shimmer on detach; tuned D-pad repeat (`20/85ms`), skipped `closeAllApps` dock rebuild, deduped `ButtonMapper`, guarded scroll alpha writes, and switched progress bar to `scaleX`; dropped double root bg, tall HW layers, RV focus rebind storms, CW fading edge, sub shadows, unfocused elevation, and double `clipToOutline`; added `StorageBarView`; replaced analog clock `setShadowLayer` blur with offset strokes; cleared closed settings/calendar/`allAppsGrid` trees.
+- **Memory Caps & Background Polling**: Byte-bounded `IconShapeHelper` (`ALPHA_8`), `AppThumbnailCache` (`2.5 MB`, dup-decode fix), `IconPackManager`, `Music`, `GuideImg`, `AppFolder`, `CustomShortcut`, `FileAdapter`, `ccAppIconCache`, and baked `LruCache` (`2 MB` each); capped GIF/artwork/video-thumb/custom-icon decodes, `1280px` Sofadrop on low-end TVs, and `1080p` video wallpapers; `RGB_565` sports logos; recycled hardware screenshot bitmap; compacted backup JSON; wired `trimMemory` hooks; used `applicationContext` in `TrailerPlayerManager`; gated WatchNext observers on resume, dropped Programs observer, shrank RV caches, pruned controller proxies, offloaded `NotificationHistoryStore` writes, paused overlays on Dream, stopped idle reminder watchdog, gated BT refresh asleep, auto-stopped BLE scan, slept Gallery loop via `wait/notify`, hoisted hot `Regex`/`SimpleDateFormat` allocations, filtered media notifications, and set CW poll to `2m` with off-main art scaling and `320px` `cw_media` prune.
+
+#### Reverted / Superseded Intermediate Iterations
+- `3ac7c5c` (audio-mode text prompt in video mode) — reverted by `3b16603`.
+- `448b869` (`ROLE_HOME` / IME key-filter bypass) — reverted by `77b5818`.
+- `d505c2b` (initial vertical Glass pill box) — replaced by horizontal capsule in `7300bb5` → `d8078c1`.
+- `b02f2e1` (cut-video lyrics prompt text) — updated to blank area in `f5efa2e`.
+- `06a8d28` (in-card / `PLAY_PAUSE` Live TV mute chip) — moved to below-video focusable badge in `01e6d8d`.
+- `6f0ae11` (`3x`) / `812df9e` (`2x` regular) screensaver `Bigger` lyrics — finalized at `1.6x` (`22/27sp` Bold `700`) in `a891b72`.
+
 ## [v4.8.2] - 2026-12-24
 ### Fixed (vs v4.8.1)
 - **Discover catalogs navigation deadlock**: Added a `650ms` safety timeout tied to `pageTransitionToken` in `returnFromPage2ToPage1()` and reset `isReturningToPage1` in `resetToHomePage1()` and `handleInProcessHomePress()` so canceled nested transitions can no longer leave users stuck on Discover.
